@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Little Things</title>
+<meta name="description" content="A claymation adventure in a village the size of a tabletop. Explore Buttonville with Pip, and find out what it has started to forget.">
+<meta property="og:title" content="The Little Things"><meta property="og:description" content="A claymation adventure in a village the size of a tabletop."><meta property="og:image" content="assets/cover.jpg">
+<meta name="theme-color" content="#3b2a22"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The Little Things game view"></canvas>
+<div id="touchzone"></div><div id="stick" aria-hidden="true"><i id="nub"></i></div>
+<div id="hud">
+  <div id="obj" role="status"></div>
+  <div id="hudbtns"><button data-act="inv" class="tag-b">Satchel</button><button data-act="journal" class="tag-b">Journal</button><button data-act="pause" class="tag-b always">Menu</button></div>
+  <button id="equip" data-act="item"></button><button id="b-use" data-act="use"><span>Use</span></button>
+</div>
+<div id="prompt" role="status"></div>
+<div id="barT"></div><div id="barB"></div><button id="skip">Skip scene</button>
+<div id="toasts" role="status"></div>
+<div id="dlg" role="dialog" aria-live="polite"><div id="dlg-p"></div><div class="pap"><b id="dlg-n"></b><p id="dlg-t"></p><div id="dlg-c"></div><i class="more"></i></div></div>
+<div id="insp"><div class="cap"><small id="insp-k"></small><h2 id="insp-n"></h2><p id="insp-d"></p><button>Put it away</button></div></div>
+<div id="chapter"></div><div id="book"></div><div id="puzzle"></div><div id="credits"></div>
+<div id="menu"><div class="title"><h1>The Little Things</h1></div><nav><button data-b="cont">Continue</button><button data-b="new">New game</button><button data-b="load">Storybooks</button><button data-b="set">Settings</button><button data-b="cred">Credits</button><p class="ends"></p></nav><p class="studio">A Witherbloom Studios game</p></div>
+<div id="modal"></div>
+<div id="loading"><i></i></div>
+<div id="err" hidden><div><h2>Oh, buttons.</h2><p></p><button onclick="location.reload()">Reload</button></div></div>
+<div id="boot"><div><h2>The Little Things</h2><div class="track"><i></i></div><p>Opening the book</p></div></div>
+<script src="lib/three.min.js"></script>
+<script src="src/core/util.js"></script><script src="src/core/clay.js"></script><script src="src/core/gfx.js"></script>
+<script src="src/save/save.js"></script><script src="src/audio/audio.js"></script>
+<script src="src/world/props.js"></script><script src="src/characters/character.js"></script><script src="src/characters/cast.js"></script>
+<script src="src/world/area.js"></script><script src="src/player/input.js"></script><script src="src/player/player.js"></script><script src="src/interactions/interact.js"></script>
+<script src="src/inventory/pictures.js"></script><script src="src/inventory/items.js"></script><script src="src/quests/quests.js"></script><script src="src/ui/ui.js"></script><script src="src/game.js"></script>
+<script src="src/world/areas/home.js"></script><script src="src/world/areas/square.js"></script><script src="src/world/areas/workshop.js"></script><script src="src/world/areas/woods.js"></script><script src="src/world/areas/house.js"></script><script src="src/world/areas/garden.js"></script><script src="src/world/areas/memory.js"></script><script src="src/world/areas/basement.js"></script><script src="src/world/areas/toyroom.js"></script><script src="src/world/areas/menu.js"></script>
+<script src="src/story/residents.js"></script><script src="src/story/chapters.js"></script><script src="src/story/endings.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

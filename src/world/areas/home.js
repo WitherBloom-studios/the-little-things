@@ -1,0 +1,32 @@
+/* Pip's house: one warm room, where the story starts. */
+(function (T) {
+  'use strict';
+  const K = T.pal, P = T.props, PI = T.PI, Q = T.quests;
+  T.areas.home = {
+    name: "Pip's house", seed: 21, spawn: [1.2, 1.4, 0.7], shadow: 9, mood: () => T.S.ch >= 5 ? 'house' : 'cosy', music: () => T.S.ch >= 5 ? 'fading' : 'village', amb: 'inside', cam: { dist: 15.5, pitch: 0.62 }, lim: [-1.2, 1.4, -1, 1.2],
+    build(A) {
+      const b = A.b, S = T.S; A.ground = 'wood'; A.bounds = [-4.2, 4.3, -3.2, 3.5]; A.fade = S.ch >= 7 ? 0.7 : S.ch >= 5 ? 0.45 : 0; T.clay.u.uFade.value = A.fade; const wc = '#e9d6a8';
+      P.planks(b, -4.5, 4.6, -3.5, 3.7, '#b98a5c'); P.wallSeg(b, A, -4.5, -3.5, 4.6, -3.5, 3.5, wc, { open: [], skirt: '#7fa08a' }); P.wallSeg(b, A, -4.5, 3.7, -4.5, -3.5, 3.5, wc, { open: [], skirt: '#7fa08a' });
+      for (let i = 0; i < 34; i++) { const side = b.r() < 0.5, u = b.r.r(-3.2, 3.2), y = b.r.r(0.6, 3.2); if (side) b.ball(-4.33, y, u, [0.04, 0.14, 0.14], b.r.pick(['#dfa48c', '#c8d0a0', '#efc779']), { seg: 6 }); else if (Math.abs(u - 2.7) > 0.9) b.ball(u, y, -3.33, [0.14, 0.14, 0.04], b.r.pick(['#dfa48c', '#c8d0a0', '#efc779']), { seg: 6 }); }
+      P.door(b, 2.7, 0, -3.42, 1.0, 1.6, K.teal); P.window(b, -4.32, 1.9, 0.6, 1.25, K.cream, { ry: PI / 2, lit: S.ch < 5, glow: '#ffeec2', flowers: 1 }); A.shaft(-2.3, 0.2, 5, 1.5, '#ffe2a4', S.ch < 5 ? 0.2 : 0.05, 1.5);
+      // bed
+      b.at(-3.0, 0, -2.1, 0, b => { b.box(0, 0, 0, 1.9, 0.42, 2.2, K.wood, { round: 0.1, seg: 5 }); b.box(0, 0.36, 0.05, 1.7, 0.3, 2.0, K.cream, { round: 0.14, seg: 6, lump: 0.1 }); b.box(0, 0.4, 0.42, 1.8, 0.34, 1.35, K.rose, { round: 0.15, seg: 7, lump: 0.12 }); for (let i = 0; i < 6; i++) b.box(-0.6 + (i % 3) * 0.6, 0.72, 0.15 + (i / 3 | 0) * 0.55, 0.46, 0.05, 0.42, [K.yellow, K.blue, K.cream, K.orange, K.green, K.pink][i], { round: 0.02, lump: 0.06 }); b.ball(0, 0.72, -0.72, [1.1, 0.34, 0.55], K.white, { seg: 11 }); b.box(0, 0, -1.12, 2.0, 1.25, 0.2, K.wood, { round: 0.09, seg: 6, d: v => { v.y += Math.cos(v.x * 1.4) * 0.15; } }); }); A.wall(-3.0, -2.1, 1.9, 2.3);
+      P.rug(b, 0.6, 0.6, 1.6, [K.cream, K.red, K.yellow, K.teal], {}); P.table(b, 2.9, 0.9, 1.4, 1.1, 0.72, K.wood); A.wall(2.9, 0.9, 1.4, 1.1); P.chair(b, 1.75, 1.1, PI / 2, K.brown); A.circ(1.75, 1.1, 0.3); b.cyl(3.1, 0.83, 0.8, 0.13, 0.15, 0.2, K.blue); b.ring(3.27, 0.93, 0.8, 0.07, 0.025, K.blue, { r: [PI / 2, 0, 0] }); b.ball(2.6, 0.95, 1.1, [0.32, 0.22, 0.24], '#d99a55'); P.jarOf(b, 3.3, 0.83, 1.15, 0.8, K.red);
+      P.shelf(b, -0.6, 2.0, -3.34, 2.4, 0, K.wood, b => { P.books(b, -1.1, -0.1, 0.1, 0.2); P.spool(b, 0.3, 0.2, 0.42, K.teal); P.mushroom(b, 0.75, 0.2, 0.9); P.jarOf(b, 1.05, 0.1, 0.2, 0.9, K.yellow); }); P.barrel(b, 3.9, -2.8, K.brick); A.circ(3.9, -2.8, 0.45); P.clock(b, 0.9, 2.6, -3.3, 0.36, { t: 8 });
+      b.at(-3.9, 0, 2.9, 0.4, b => { b.cyl(0, 0, 0, 0.3, 0.36, 0.5, K.brick); P.lolly(b, 0, 0, { h: 1.2, R: 0.42, c: K.pink, ry: 0.6 }); }); A.circ(-3.9, 2.9, 0.4); b.coil([[1.55, 1.55, -3.3], [1.55, 1.5, -3.1], [1.55, 1.62, -3.02]], 0.05, K.dark, { n: 4 });
+      A.light(-3.6, 2.4, 0.6, '#ffd89a', S.ch < 5 ? 7 : 2, 9); A.light(2.9, 1.9, 0.6, '#ffb469', 4, 6); A.motes(50, '#fff0c4', [9, 3.4, 8], 0.07);
+      if (!S.f.bag) { const g = A.sculpt(b => { b.box(0, 0.05, 0, 0.42, 0.36, 0.2, '#5b97a3', { round: 0.07 }); b.ball(0, 0.2, 0.11, 0.09, K.yellow); b.coil([[-0.18, 0.38, 0], [-0.1, 0.72, 0], [0.1, 0.72, 0], [0.18, 0.38, 0]], 0.03, '#4a7f8c', { n: 8 }); }); g.position.set(1.55, 0.92, -3.05); const sp = A.sparkle(1.55, 1.2, -2.95, 0.3, 5); const h = A.hot({ x: 1.55, z: -2.9, r: 1.25, high: 2.1, label: 'Pick up the satchel', when: () => Q.from('bag'), act: async () => { await T.game.reach(1.55, -3.2); A.g.remove(g); sp.visible = false; h.dead = true; S.f.bag = 1; T.audio.sfx('pick'); T.player.c.do('hop'); T.ui.toast('The satchel', T.input.touch ? 'Satchel and Journal are at the top right' : 'Tab opens the satchel, J opens the journal'); Q.set('out'); T.ui.hud(); T.game.autosave(); } }); }
+      A.exit({ x: 2.7, z: -3.1, r: 1.2, label: () => 'Go outside', to: 'square', at: [-4.6, -9.6, 0], can: async () => { if (S.f.bag) return true; T.player.c.do('shake'); await T.narrate('Not without the satchel. A helper with nothing to put things in is only a visitor.'); return false; } });
+      A.hot({ x: -3.0, z: -2.1, r: 1.95, label: 'Look at the bed', act: () => T.narrate(S.ch >= 5 ? 'The quilt has gone the colour of nothing. Pip remembers that one square was yellow.' : 'Still warm. The quilt has six squares, and Pip knows all of them.') }); A.hot({ x: 2.9, z: 0.9, r: 1.5, label: 'Look at breakfast', act: () => T.narrate('A bun from Mabel and a mug of something warm. There is always a bun. Pip has never once seen it arrive.') });
+      A.hot({ x: -4.2, z: 0.6, r: 1.5, high: 2.8, label: 'Look out of the window', act: async () => { if (S.ch < 5) { T.S.f.sawwin = 1; await T.narrate(['Sun on the rooftops. Somebody is singing, badly. It is going to be a lovely day.', 'It is always a lovely day.']); } else await T.narrate('There is a window. There is not very much on the other side of it.'); } });
+      A.lost(0, 3.6, 2.8, K.yellow);
+    },
+    async enter(A, o) {
+      const S = T.S; if (!o.fresh && S.step !== 'start') return; const c = T.player.c; T.player.fixY = 1; c.at(-3.0, -2.55, 0.0, 0.62); c.g.rotation.x = -PI / 2;
+      await T.game.cutscene(async () => {
+        c.act = 'sleep'; c.actD = 999; T.cam.go({ at: [-2.9, 0.9, -1.6], yaw: 0.75, pitch: 0.5, dist: 6.5 }); T.guard(T.ui.chapter('Chapter One', 'A Perfect Little Place')); await T.wait(3.4); T.guard(T.ui.fade(0, 1.4)); T.guard(T.cam.go({ at: [-2.4, 0.9, -1.0], yaw: 0.8, pitch: 0.46, dist: 8 }, 4.5)); await T.wait(3); c.act = null; c.blinkT = 3; await T.wait(1.1); T.audio.sfx('pop');
+        const f = [-3.0, -2.55], to = [-1.5, -0.7]; await T.tween(0.9, k => { c.g.rotation.x = -PI / 2 * (1 - k); }); c.do('startle', 0.8); await T.wait(0.6); await T.tween(0.6, k => { c.p.x = T.lerp(f[0], to[0], k); c.p.z = T.lerp(f[1], to[1], k); c.p.y = 0.62 * (1 - k) + Math.sin(k * PI) * 0.8; }); T.player.fixY = 0; T.audio.sfx('squish'); c.wantYaw = 0.75; await c.do('cheer', 1.3); await T.narrate('This is Pip. Pip lives in Buttonville, and helps.'); Q.set('bag', true);
+      }); T.player.fixY = 0; c.g.rotation.x = 0; T.ui.toast(T.input.touch ? 'Drag on the left to walk' : 'W A S D to walk, Shift to run', T.input.touch ? 'Tap the round button to touch things' : 'E to touch things'); T.ui.hud();
+    }
+  };
+})(window.TLT);
