@@ -8,13 +8,14 @@ A claymation adventure in a village the size of a tabletop. You are Pip, a small
 
 ## Controls
 
-| | Keyboard | Phone or tablet | Gamepad |
+| | Keyboard | Phone or tablet | Controller |
 |---|---|---|---|
-| Walk / run | WASD or arrows / Shift | Drag anywhere / push far | Left stick / right trigger |
+| Walk / run | WASD or arrows / Shift | Drag anywhere / push far | Left stick / hold B or right trigger |
 | Talk, pick up, set down | E | Round button | A |
 | Use the object kept at hand | Q | Small button | X |
 | Satchel / journal | Tab / J | Buttons at the top | Y / View |
 | Pause | Esc | Menu | Menu |
+| Menus and choices | Mouse | Tap | Stick or D-pad, A to choose, B to go back |
 
 The game saves by itself, in one of three storybooks, in the browser you play in.
 

@@ -66,3 +66,8 @@ button:active{transform:translateY(2px)!important}
 @media (prefers-reduced-motion:reduce){.toast,#dlg .more{animation:none}}
 @media (max-height:480px) and (orientation:landscape){#insp .cap{left:auto;right:calc(3vw + var(--sr));transform:none;width:44vw;bottom:auto;top:50%;translate:0 -50%}}
 @media (max-width:640px) and (orientation:portrait){.jour nav{right:46px}.jour nav button{flex:none;white-space:nowrap}}
+/* playing with a controller */
+.gf{outline:4px solid #e2ab3c!important;outline-offset:3px;z-index:2}#menu nav .gf{outline:none!important;color:#ffcf6b;text-decoration:underline;text-underline-offset:6px}#puzzle .tiles .gf{outline-offset:-4px}
+#padbar{position:fixed;left:50%;bottom:calc(8px + var(--sb));transform:translateX(-50%);z-index:12;display:none;white-space:pre;pointer-events:none;background:rgba(28,20,17,.86);color:#f3e2c2;border-radius:12px;padding:4px 14px;font-size:15px}.pad #padbar:not(:empty){display:block}
+body.pad #b-use,body.pad #stick{display:none}body.pad #prompt b,body.pad #equip b{display:inline-grid;padding:0 7px}body.pad #prompt{padding-left:7px}body.pad #equip{right:calc(18px + var(--sr));bottom:calc(18px + var(--sb))}
+body.pad #modal{padding-bottom:calc(48px + var(--sb))}body.pad #book{padding:calc(42px + var(--st)) 14px calc(50px + var(--sb))}body.pad .spread{height:min(620px,calc(100vh - 92px - var(--st) - var(--sb)))}body.pad #modal .card{max-height:calc(100vh - 76px)}
