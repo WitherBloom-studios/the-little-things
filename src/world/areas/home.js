@@ -22,10 +22,10 @@
       A.lost(0, 3.6, 2.8, K.yellow);
     },
     async enter(A, o) {
-      const S = T.S; if (!o.fresh && S.step !== 'start') return; const c = T.player.c; T.player.fixY = 1; c.at(-3.0, -2.55, 0.0, 0.62); c.g.rotation.x = -PI / 2;
+      const S = T.S; if (!o.fresh && S.step !== 'start') return; const c = T.player.c; T.player.fixY = 1; c.at(-3.0, -1.62, 0.0, 0.8); c.g.rotation.x = -PI / 2;
       await T.game.cutscene(async () => {
         c.act = 'sleep'; c.actD = 999; T.cam.go({ at: [-2.9, 0.9, -1.6], yaw: 0.75, pitch: 0.5, dist: 6.5 }); T.guard(T.ui.chapter('Chapter One', 'A Perfect Little Place')); await T.wait(3.4); T.guard(T.ui.fade(0, 1.4)); T.guard(T.cam.go({ at: [-2.4, 0.9, -1.0], yaw: 0.8, pitch: 0.46, dist: 8 }, 4.5)); await T.wait(3); c.act = null; c.blinkT = 3; await T.wait(1.1); T.audio.sfx('pop');
-        const f = [-3.0, -2.55], to = [-1.5, -0.7]; await T.tween(0.9, k => { c.g.rotation.x = -PI / 2 * (1 - k); }); c.do('startle', 0.8); await T.wait(0.6); await T.tween(0.6, k => { c.p.x = T.lerp(f[0], to[0], k); c.p.z = T.lerp(f[1], to[1], k); c.p.y = 0.62 * (1 - k) + Math.sin(k * PI) * 0.8; }); T.player.fixY = 0; T.audio.sfx('squish'); c.wantYaw = 0.75; await c.do('cheer', 1.3); await T.narrate('This is Pip. Pip lives in Buttonville, and helps.'); Q.set('bag', true);
+        const f = [-3.0, -1.62], to = [-1.5, -0.7]; await T.tween(0.9, k => { c.g.rotation.x = -PI / 2 * (1 - k); }); c.do('startle', 0.8); await T.wait(0.6); await T.tween(0.6, k => { c.p.x = T.lerp(f[0], to[0], k); c.p.z = T.lerp(f[1], to[1], k); c.p.y = 0.8 * (1 - k) + Math.sin(k * PI) * 0.8; }); T.player.fixY = 0; T.audio.sfx('squish'); c.wantYaw = 0.75; await c.do('cheer', 1.3); await T.narrate('This is Pip. Pip lives in Buttonville, and helps.'); Q.set('bag', true);
       }); T.player.fixY = 0; c.g.rotation.x = 0; T.ui.toast(T.input.touch ? 'Drag on the left to walk' : 'W A S D to walk, Shift to run', T.input.touch ? 'Tap the round button to touch things' : 'E to touch things'); T.ui.hud();
     }
   };
