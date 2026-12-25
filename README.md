@@ -15,9 +15,16 @@ A claymation adventure in a village the size of a tabletop. You are Pip, a small
 | Use the object kept at hand | Q | Small button | X |
 | Satchel / journal | Tab / J | Buttons at the top | Y / View |
 | Pause | Esc | Menu | Menu |
+| Full screen | F | Title page or Settings | Title page or pause menu |
 | Menus and choices | Mouse | Tap | Stick or D-pad, A to choose, B to go back |
 
 The game saves by itself, in one of three storybooks, in the browser you play in.
+
+## Full screen and Xbox
+
+Full screen is on the title page, in the pause menu, in Settings, and on the F key. On an iPhone, use Share, then Add to Home Screen.
+
+On an Xbox, open the play address in Microsoft Edge. Hold the Menu button, choose **Use game controls**, and press A. The game fills the television on the first press. Add `?xbox` to the address to see the Xbox version on a computer.
 
 ## Put it on GitHub Pages
 

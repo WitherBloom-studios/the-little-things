@@ -27,7 +27,7 @@
       for (const t of ['mousedown', 'touchstart']) addEventListener(t, () => this.set(false), { capture: true, passive: true }); addEventListener('pointerup', () => T.audio.wake(), true); addEventListener('gamepaddisconnected', e => { if (e.gamepad.index === this.i) this.lost(); });
     },
     brand(id) { const a = NAMES[/054c|playstation|dualshock|dualsense|^wireless controller/i.test(id) ? 'ps' : /057e|nintendo|joy-?con|switch/i.test(id) ? 'nt' : 'xb']; ['a', 'b', 'x', 'y', 'view', 'menu', 'rt', 'lb', 'rb'].forEach((k, i) => { this.n[k] = a[i]; }); },
-    set(v) { if (this.on === v) return; this.on = v; document.body.classList.toggle('pad', v); if (!v) { this.focus(null); this.page = ''; this.hint(''); } $('#skip').textContent = v ? `Skip scene (${this.n.menu})` : 'Skip scene'; if (T.game.on) T.ui.hud(); },
+    set(v) { if (this.on === v) return; this.on = v; document.body.classList.toggle('pad', v); T.screen.size(); if (!v) { this.focus(null); this.page = ''; this.hint(''); } $('#skip').textContent = v ? `Skip scene (${this.n.menu})` : 'Skip scene'; if (T.game.on) T.ui.hud(); },
     lost() { const w = this.on; this.i = -1; this.was = []; this.calm = []; this.set(false); if (w && T.game.on && !T.game.cut && !T.ui.busy()) T.game.action('blur'); },
     hint(t) { if (this.bar.textContent !== t) this.bar.textContent = t; },
     // which page is on top, if any
@@ -40,10 +40,10 @@
       const now = performance.now(), dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
       // an axis counts once it has been seen at rest, so triggers reported as axes cannot drag Pip about
       const ax = [0, 1, 2, 3].map(i => { const v = g.axes[i] || 0; if (Math.abs(v) < 0.3) this.calm[i] = 1; return this.calm[i] ? v : 0; }), st = (x, y) => Math.hypot(x, y) > 0.22 ? [x, y] : [0, 0], l = st(ax[0], ax[1]), r = st(ax[2], ax[3]);
-      const b = g.buttons.map(q => q.pressed || q.value > 0.45), was = this.was, hit = i => b[i] && !was[i], any = b.some((v, i) => v && !was[i]); this.was = b; if (any || Math.hypot(l[0], l[1]) > 0.4 || Math.hypot(r[0], r[1]) > 0.4 || (this.on && b.some(Boolean))) { this.at = now; this.set(true); } if (!this.on) return null; if (any) T.audio.wake();
+      const b = g.buttons.map(q => q.pressed || q.value > 0.45), was = this.was, hit = i => b[i] && !was[i], any = b.some((v, i) => v && !was[i]); this.was = b; if (any || Math.hypot(l[0], l[1]) > 0.4 || Math.hypot(r[0], r[1]) > 0.4 || (this.on && b.some(Boolean))) { this.at = now; this.set(true); } if (!this.on) return null; if (any) { T.audio.wake(); T.screen.first(); }
       const top = this.top(); if (top) { this.read(top, now, dt, hit, b, l, r); return null; } if (this.page) { this.page = ''; this.focus(null); this.hint(''); }
       if (T.ui.dlg || T.ui.rollSkip) { if (hit(0) || hit(1) || hit(2)) I.press('use'); else if (hit(9)) I.press('pause'); return null; }
-      for (const [i, a] of [[0, 'use'], [2, 'item'], [3, 'inv'], [8, 'journal'], [9, 'pause']]) if (hit(i)) { I.press(a); break; }
+      for (const [i, a] of [[0, 'use'], [2, 'item'], [3, 'inv'], [8, 'journal'], [4, 'journal'], [9, 'pause']]) if (hit(i)) { I.press(a); break; }
       return { x: l[0], y: l[1], run: b[7] || b[1] };
     },
     read(top, now, dt, hit, b, l, r) {
